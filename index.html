@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1020">
-<title>PUBG UC, Free Fire almaz, Telegram Premium narxlari</title>
+<title>PUBG UC, Free Fire almaz, Standoff 2 gold, FC Points, Telegram Stars va Premium narxlari</title>
 <style>
 :root{--blur:24px;--glass:.14;--line:rgba(255,255,255,.24);--muted:rgba(255,255,255,.68);--blue:#0a84ff}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -18,8 +18,9 @@ a{color:inherit;text-decoration:none}
 .top{padding:18px 4px 6px}
 .top small{color:var(--muted);font-size:14px}
 h1{font-size:38px;line-height:1.1;letter-spacing:-.5px;margin:4px 0 18px}
-.seg{display:flex;padding:4px;border-radius:14px;margin-bottom:18px}
-.seg button{flex:1;border:0;background:transparent;color:#fff;font:600 14px inherit;font-family:inherit;padding:10px 4px;border-radius:11px;cursor:pointer;transition:background .2s}
+.seg{display:flex;padding:4px;border-radius:14px;margin-bottom:18px;overflow-x:auto}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:1 0 auto;border:0;background:transparent;color:#fff;font:600 14px inherit;font-family:inherit;padding:10px 14px;border-radius:11px;cursor:pointer;white-space:nowrap;transition:background .2s}
 .seg button.on{background:rgba(255,255,255,.28);box-shadow:0 2px 8px rgba(0,0,0,.2)}
 .list{display:none;border-radius:22px;overflow:hidden}
 .list.on{display:block}
@@ -52,6 +53,9 @@ footer p{margin:6px 0}
   <div class="seg glass" id="seg">
     <button class="on" data-t="uc">PUBG UC</button>
     <button data-t="ff">Free Fire</button>
+    <button data-t="so">Standoff 2</button>
+    <button data-t="fc">FC Points</button>
+    <button data-t="st">Stars</button>
     <button data-t="tp">Premium</button>
   </div>
 
@@ -74,6 +78,43 @@ footer p{margin:6px 0}
     <div class="row"><div><b>1166 almaz</b><small>Free Fire</small></div><div class="r">103 300 so'm</div></div>
     <div class="row"><div><b>2398 almaz</b><small>Free Fire</small></div><div class="r">206 600 so'm</div></div>
     <div class="row"><div><b>6160 almaz</b><small>Free Fire</small></div><div class="r">523 200 so'm</div></div>
+  </div>
+
+  <div class="list glass" id="so">
+    <div class="row"><div><b>100 gold</b><small>Standoff 2</small></div><div class="r">12 500 so'm</div></div>
+    <div class="row"><div><b>500 gold</b><small>Standoff 2</small></div><div class="r">62 500 so'm</div></div>
+    <div class="row"><div><b>1000 gold</b><small>Standoff 2</small></div><div class="r">125 000 so'm</div></div>
+    <div class="row"><div><b>2500 gold</b><small>Standoff 2</small></div><div class="r">312 500 so'm</div></div>
+    <div class="row"><div><b>5000 gold</b><small>Standoff 2</small></div><div class="r">625 000 so'm</div></div>
+    <div class="row"><div><b>10000 gold</b><small>Standoff 2</small></div><div class="r">1 250 000 so'm</div></div>
+  </div>
+
+  <div class="list glass" id="fc">
+    <div class="row"><div><b>40 FP</b><small>FC Points</small></div><div class="r">12 000 so'm</div></div>
+    <div class="row"><div><b>100 FP</b><small>FC Points</small></div><div class="r">20 000 so'm</div></div>
+    <div class="row"><div><b>500 + 500 FP</b><small>FC Points</small></div><div class="r">85 000 so'm</div></div>
+    <div class="row"><div><b>750 FP</b><small>FC Points</small></div><div class="r">85 000 so'm</div></div>
+    <div class="row"><div><b>1000 + 1000 FP</b><small>FC Points</small></div><div class="r">165 000 so'm</div></div>
+    <div class="row"><div><b>1500 FP</b><small>FC Points</small></div><div class="r">165 000 so'm</div></div>
+    <div class="row"><div><b>2000 + 2000 FP</b><small>FC Points</small></div><div class="r">330 000 so'm</div></div>
+    <div class="row"><div><b>3000 FP</b><small>FC Points</small></div><div class="r">330 000 so'm</div></div>
+    <div class="row"><div><b>5000 + 5000 FP</b><small>FC Points</small></div><div class="r">800 000 so'm</div></div>
+    <div class="row"><div><b>7500 FP</b><small>FC Points</small></div><div class="r">800 000 so'm</div></div>
+    <div class="row"><div><b>10 000 + 10 000 FP</b><small>FC Points</small></div><div class="r">1 600 000 so'm</div></div>
+  </div>
+
+  <div class="list glass" id="st">
+    <div class="row"><div><b>50 Stars</b><small>Telegram Stars</small></div><div class="r">12 500 so'm</div></div>
+    <div class="row"><div><b>100 Stars</b><small>Telegram Stars</small></div><div class="r">25 000 so'm</div></div>
+    <div class="row"><div><b>150 Stars</b><small>Telegram Stars</small></div><div class="r">37 500 so'm</div></div>
+    <div class="row"><div><b>250 Stars</b><small>Telegram Stars</small></div><div class="r">62 500 so'm</div></div>
+    <div class="row"><div><b>500 Stars</b><small>Telegram Stars</small></div><div class="r">125 000 so'm</div></div>
+    <div class="row"><div><b>750 Stars</b><small>Telegram Stars</small></div><div class="r">187 500 so'm</div></div>
+    <div class="row"><div><b>1 000 Stars</b><small>Telegram Stars</small></div><div class="r">250 000 so'm</div></div>
+    <div class="row"><div><b>1 500 Stars</b><small>Telegram Stars</small></div><div class="r">375 000 so'm</div></div>
+    <div class="row"><div><b>2 500 Stars</b><small>Telegram Stars</small></div><div class="r">625 000 so'm</div></div>
+    <div class="row"><div><b>5 000 Stars</b><small>Telegram Stars</small></div><div class="r">1 250 000 so'm</div></div>
+    <div class="row"><div><b>10 000 Stars</b><small>Telegram Stars</small></div><div class="r">2 500 000 so'm</div></div>
   </div>
 
   <div class="list glass" id="tp">
@@ -100,7 +141,7 @@ footer p{margin:6px 0}
   </div>
 
   <footer>
-    <p>PUBG, Free Fire va Telegram o'z egalarining savdo belgilari. Bu sayt ular bilan bog'liq emas.</p>
+    <p>PUBG, Free Fire, Standoff 2, FC va Telegram o'z egalarining savdo belgilari. Bu sayt ular bilan bog'liq emas.</p>
     <p>&copy; 2026</p>
   </footer>
 </div>
