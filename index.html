@@ -18,15 +18,20 @@ background-color:#0b1020;
 background-image:radial-gradient(600px 500px at 10% 5%,#5e3bff 0%,transparent 60%),radial-gradient(550px 500px at 95% 20%,#00b3ff 0%,transparent 60%),radial-gradient(600px 600px at 30% 100%,#ff3d81 0%,transparent 60%),radial-gradient(500px 500px at 100% 100%,#ff9f0a 0%,transparent 60%);
 background-attachment:fixed}
 a{color:inherit;text-decoration:none}
+i{font-style:normal}
 .app{max-width:640px;margin:0 auto;padding:28px 16px 48px}
 .glass{background:rgba(255,255,255,var(--glass));-webkit-backdrop-filter:blur(var(--blur)) saturate(170%);backdrop-filter:blur(var(--blur)) saturate(170%);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 30px rgba(0,0,0,.25)}
 .top{padding:18px 4px 6px}
+.tr{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .top small{color:var(--muted);font-size:14px}
+.lang{display:flex;padding:3px;border-radius:12px;flex:0 0 auto}
+.lang button{border:0;background:transparent;color:#fff;font-weight:600;font-size:12px;font-family:inherit;padding:6px 10px;border-radius:9px;cursor:pointer}
+.lang button.on{background:rgba(255,255,255,.28)}
 h1{font-size:38px;line-height:1.1;letter-spacing:-.5px;margin:4px 0 18px}
 h2{font-size:22px;margin:34px 4px 12px;letter-spacing:-.3px}
 .seg{display:flex;padding:4px;border-radius:14px;margin-bottom:18px;overflow-x:auto}
 .seg::-webkit-scrollbar{display:none}
-.seg button{flex:1 0 auto;border:0;background:transparent;color:#fff;font:600 14px inherit;font-family:inherit;padding:10px 14px;border-radius:11px;cursor:pointer;white-space:nowrap;transition:background .2s}
+.seg button{flex:1 0 auto;border:0;background:transparent;color:#fff;font-weight:600;font-size:14px;font-family:inherit;padding:10px 14px;border-radius:11px;cursor:pointer;white-space:nowrap;transition:background .2s}
 .seg button.on{background:rgba(255,255,255,.28);box-shadow:0 2px 8px rgba(0,0,0,.2)}
 .list{display:none;border-radius:22px;overflow:hidden}
 .list.on{display:block}
@@ -35,11 +40,22 @@ h2{font-size:22px;margin:34px 4px 12px;letter-spacing:-.3px}
 .row b{display:block;font-size:17px}
 .row small{color:var(--muted);font-size:13px}
 .r{font-weight:600;font-size:17px;white-space:nowrap;margin-left:12px}
+.r::after{content:" so'm"}
+.al::after{content:"almaz"}
+.mo::after{content:"oy"}
+html[lang="ru"] .r::after{content:" сум"}
+html[lang="en"] .r::after{content:" UZS"}
+html[lang="ru"] .al::after{content:"алмазов"}
+html[lang="ru"] .al-1::after{content:"алмаз"}
+html[lang="ru"] .al-2::after{content:"алмаза"}
+html[lang="en"] .al::after{content:"diamonds"}
+html[lang="ru"] .mo::after{content:"месяцев"}
+html[lang="ru"] .mo-a::after{content:"месяца"}
+html[lang="en"] .mo::after{content:"months"}
 .buy{display:block;text-align:center;margin-top:16px;padding:16px;border-radius:16px;background:var(--blue);font-weight:600;font-size:17px;box-shadow:0 8px 24px rgba(10,132,255,.45);transition:transform .15s}
 .buy:active{transform:scale(.98)}
 .card{border-radius:22px;padding:18px;margin-top:14px}
 .card h3{font-size:16px;margin-bottom:8px}
-.card p{color:var(--muted);font-size:14px}
 .card ul,.card ol{padding-left:18px;color:var(--muted);font-size:14px}
 .card li{margin:5px 0}
 .faq{border-radius:18px;margin-bottom:10px;overflow:hidden}
@@ -58,7 +74,14 @@ footer p{margin:6px 0}
 <div class="app">
 
   <div class="top">
-    <small>Narxlar &middot; Buyurtma Telegram orqali</small>
+    <div class="tr">
+      <small data-i="top">Narxlar &middot; Buyurtma Telegram orqali</small>
+      <div class="lang glass" id="lang">
+        <button class="on" data-l="uz">UZ</button>
+        <button data-l="ru">RU</button>
+        <button data-l="en">EN</button>
+      </div>
+    </div>
     <h1>Mix Service</h1>
   </div>
 
@@ -72,137 +95,138 @@ footer p{margin:6px 0}
   </div>
 
   <div class="list glass on" id="uc">
-    <div class="row"><div><b>60 UC</b><small>PUBG Mobile</small></div><div class="r">12 000 so'm</div></div>
-    <div class="row"><div><b>325 UC</b><small>PUBG Mobile</small></div><div class="r">60 000 so'm</div></div>
-    <div class="row"><div><b>660 UC</b><small>PUBG Mobile</small></div><div class="r">120 000 so'm</div></div>
-    <div class="row"><div><b>985 UC</b><small>PUBG Mobile</small></div><div class="r">183 000 so'm</div></div>
-    <div class="row"><div><b>1320 UC</b><small>PUBG Mobile</small></div><div class="r">243 000 so'm</div></div>
-    <div class="row"><div><b>1800 UC</b><small>PUBG Mobile</small></div><div class="r">309 000 so'm</div></div>
-    <div class="row"><div><b>2460 UC</b><small>PUBG Mobile</small></div><div class="r">426 000 so'm</div></div>
-    <div class="row"><div><b>3850 UC</b><small>PUBG Mobile</small></div><div class="r">597 000 so'm</div></div>
-    <div class="row"><div><b>8100 UC</b><small>PUBG Mobile</small></div><div class="r">1 168 000 so'm</div></div>
+    <div class="row"><div><b>60 UC</b><small>PUBG Mobile</small></div><div class="r">12 000</div></div>
+    <div class="row"><div><b>325 UC</b><small>PUBG Mobile</small></div><div class="r">60 000</div></div>
+    <div class="row"><div><b>660 UC</b><small>PUBG Mobile</small></div><div class="r">120 000</div></div>
+    <div class="row"><div><b>985 UC</b><small>PUBG Mobile</small></div><div class="r">183 000</div></div>
+    <div class="row"><div><b>1320 UC</b><small>PUBG Mobile</small></div><div class="r">243 000</div></div>
+    <div class="row"><div><b>1800 UC</b><small>PUBG Mobile</small></div><div class="r">309 000</div></div>
+    <div class="row"><div><b>2460 UC</b><small>PUBG Mobile</small></div><div class="r">426 000</div></div>
+    <div class="row"><div><b>3850 UC</b><small>PUBG Mobile</small></div><div class="r">597 000</div></div>
+    <div class="row"><div><b>8100 UC</b><small>PUBG Mobile</small></div><div class="r">1 168 000</div></div>
   </div>
 
   <div class="list glass" id="ff">
-    <div class="row"><div><b>110 almaz</b><small>Free Fire</small></div><div class="r">10 400 so'm</div></div>
-    <div class="row"><div><b>341 almaz</b><small>Free Fire</small></div><div class="r">31 700 so'm</div></div>
-    <div class="row"><div><b>572 almaz</b><small>Free Fire</small></div><div class="r">51 500 so'm</div></div>
-    <div class="row"><div><b>1166 almaz</b><small>Free Fire</small></div><div class="r">103 300 so'm</div></div>
-    <div class="row"><div><b>2398 almaz</b><small>Free Fire</small></div><div class="r">206 600 so'm</div></div>
-    <div class="row"><div><b>6160 almaz</b><small>Free Fire</small></div><div class="r">523 200 so'm</div></div>
+    <div class="row"><div><b>110 <i class="al"></i></b><small>Free Fire</small></div><div class="r">10 400</div></div>
+    <div class="row"><div><b>341 <i class="al al-1"></i></b><small>Free Fire</small></div><div class="r">31 700</div></div>
+    <div class="row"><div><b>572 <i class="al al-2"></i></b><small>Free Fire</small></div><div class="r">51 500</div></div>
+    <div class="row"><div><b>1166 <i class="al"></i></b><small>Free Fire</small></div><div class="r">103 300</div></div>
+    <div class="row"><div><b>2398 <i class="al"></i></b><small>Free Fire</small></div><div class="r">206 600</div></div>
+    <div class="row"><div><b>6160 <i class="al"></i></b><small>Free Fire</small></div><div class="r">523 200</div></div>
   </div>
 
   <div class="list glass" id="so">
-    <div class="row"><div><b>100 gold</b><small>Standoff 2</small></div><div class="r">12 500 so'm</div></div>
-    <div class="row"><div><b>500 gold</b><small>Standoff 2</small></div><div class="r">62 500 so'm</div></div>
-    <div class="row"><div><b>1000 gold</b><small>Standoff 2</small></div><div class="r">125 000 so'm</div></div>
-    <div class="row"><div><b>2500 gold</b><small>Standoff 2</small></div><div class="r">312 500 so'm</div></div>
-    <div class="row"><div><b>5000 gold</b><small>Standoff 2</small></div><div class="r">625 000 so'm</div></div>
-    <div class="row"><div><b>10000 gold</b><small>Standoff 2</small></div><div class="r">1 250 000 so'm</div></div>
+    <div class="row"><div><b>100 gold</b><small>Standoff 2</small></div><div class="r">12 500</div></div>
+    <div class="row"><div><b>500 gold</b><small>Standoff 2</small></div><div class="r">62 500</div></div>
+    <div class="row"><div><b>1000 gold</b><small>Standoff 2</small></div><div class="r">125 000</div></div>
+    <div class="row"><div><b>2500 gold</b><small>Standoff 2</small></div><div class="r">312 500</div></div>
+    <div class="row"><div><b>5000 gold</b><small>Standoff 2</small></div><div class="r">625 000</div></div>
+    <div class="row"><div><b>10000 gold</b><small>Standoff 2</small></div><div class="r">1 250 000</div></div>
   </div>
 
   <div class="list glass" id="fc">
-    <div class="row"><div><b>40 FP</b><small>FC Points</small></div><div class="r">12 000 so'm</div></div>
-    <div class="row"><div><b>100 FP</b><small>FC Points</small></div><div class="r">20 000 so'm</div></div>
-    <div class="row"><div><b>500 + 500 FP</b><small>FC Points</small></div><div class="r">85 000 so'm</div></div>
-    <div class="row"><div><b>750 FP</b><small>FC Points</small></div><div class="r">85 000 so'm</div></div>
-    <div class="row"><div><b>1000 + 1000 FP</b><small>FC Points</small></div><div class="r">165 000 so'm</div></div>
-    <div class="row"><div><b>1500 FP</b><small>FC Points</small></div><div class="r">165 000 so'm</div></div>
-    <div class="row"><div><b>2000 + 2000 FP</b><small>FC Points</small></div><div class="r">330 000 so'm</div></div>
-    <div class="row"><div><b>3000 FP</b><small>FC Points</small></div><div class="r">330 000 so'm</div></div>
-    <div class="row"><div><b>5000 + 5000 FP</b><small>FC Points</small></div><div class="r">800 000 so'm</div></div>
-    <div class="row"><div><b>7500 FP</b><small>FC Points</small></div><div class="r">800 000 so'm</div></div>
-    <div class="row"><div><b>10 000 + 10 000 FP</b><small>FC Points</small></div><div class="r">1 600 000 so'm</div></div>
+    <div class="row"><div><b>40 FP</b><small>FC Points</small></div><div class="r">12 000</div></div>
+    <div class="row"><div><b>100 FP</b><small>FC Points</small></div><div class="r">20 000</div></div>
+    <div class="row"><div><b>500 + 500 FP</b><small>FC Points</small></div><div class="r">85 000</div></div>
+    <div class="row"><div><b>750 FP</b><small>FC Points</small></div><div class="r">85 000</div></div>
+    <div class="row"><div><b>1000 + 1000 FP</b><small>FC Points</small></div><div class="r">165 000</div></div>
+    <div class="row"><div><b>1500 FP</b><small>FC Points</small></div><div class="r">165 000</div></div>
+    <div class="row"><div><b>2000 + 2000 FP</b><small>FC Points</small></div><div class="r">330 000</div></div>
+    <div class="row"><div><b>3000 FP</b><small>FC Points</small></div><div class="r">330 000</div></div>
+    <div class="row"><div><b>5000 + 5000 FP</b><small>FC Points</small></div><div class="r">800 000</div></div>
+    <div class="row"><div><b>7500 FP</b><small>FC Points</small></div><div class="r">800 000</div></div>
+    <div class="row"><div><b>10 000 + 10 000 FP</b><small>FC Points</small></div><div class="r">1 600 000</div></div>
   </div>
 
   <div class="list glass" id="st">
-    <div class="row"><div><b>50 Stars</b><small>Telegram Stars</small></div><div class="r">12 500 so'm</div></div>
-    <div class="row"><div><b>100 Stars</b><small>Telegram Stars</small></div><div class="r">25 000 so'm</div></div>
-    <div class="row"><div><b>150 Stars</b><small>Telegram Stars</small></div><div class="r">37 500 so'm</div></div>
-    <div class="row"><div><b>250 Stars</b><small>Telegram Stars</small></div><div class="r">62 500 so'm</div></div>
-    <div class="row"><div><b>500 Stars</b><small>Telegram Stars</small></div><div class="r">125 000 so'm</div></div>
-    <div class="row"><div><b>750 Stars</b><small>Telegram Stars</small></div><div class="r">187 500 so'm</div></div>
-    <div class="row"><div><b>1 000 Stars</b><small>Telegram Stars</small></div><div class="r">250 000 so'm</div></div>
-    <div class="row"><div><b>1 500 Stars</b><small>Telegram Stars</small></div><div class="r">375 000 so'm</div></div>
-    <div class="row"><div><b>2 500 Stars</b><small>Telegram Stars</small></div><div class="r">625 000 so'm</div></div>
-    <div class="row"><div><b>5 000 Stars</b><small>Telegram Stars</small></div><div class="r">1 250 000 so'm</div></div>
-    <div class="row"><div><b>10 000 Stars</b><small>Telegram Stars</small></div><div class="r">2 500 000 so'm</div></div>
+    <div class="row"><div><b>50 Stars</b><small>Telegram Stars</small></div><div class="r">12 500</div></div>
+    <div class="row"><div><b>100 Stars</b><small>Telegram Stars</small></div><div class="r">25 000</div></div>
+    <div class="row"><div><b>150 Stars</b><small>Telegram Stars</small></div><div class="r">37 500</div></div>
+    <div class="row"><div><b>250 Stars</b><small>Telegram Stars</small></div><div class="r">62 500</div></div>
+    <div class="row"><div><b>500 Stars</b><small>Telegram Stars</small></div><div class="r">125 000</div></div>
+    <div class="row"><div><b>750 Stars</b><small>Telegram Stars</small></div><div class="r">187 500</div></div>
+    <div class="row"><div><b>1 000 Stars</b><small>Telegram Stars</small></div><div class="r">250 000</div></div>
+    <div class="row"><div><b>1 500 Stars</b><small>Telegram Stars</small></div><div class="r">375 000</div></div>
+    <div class="row"><div><b>2 500 Stars</b><small>Telegram Stars</small></div><div class="r">625 000</div></div>
+    <div class="row"><div><b>5 000 Stars</b><small>Telegram Stars</small></div><div class="r">1 250 000</div></div>
+    <div class="row"><div><b>10 000 Stars</b><small>Telegram Stars</small></div><div class="r">2 500 000</div></div>
   </div>
 
   <div class="list glass" id="tp">
-    <div class="row"><div><b>3 oy</b><small>Telegram Premium</small></div><div class="r">187 000 so'm</div></div>
-    <div class="row"><div><b>6 oy</b><small>Telegram Premium</small></div><div class="r">247 000 so'm</div></div>
-    <div class="row"><div><b>12 oy</b><small>Telegram Premium</small></div><div class="r">447 000 so'm</div></div>
+    <div class="row"><div><b>3 <i class="mo mo-a"></i></b><small>Telegram Premium</small></div><div class="r">187 000</div></div>
+    <div class="row"><div><b>6 <i class="mo"></i></b><small>Telegram Premium</small></div><div class="r">247 000</div></div>
+    <div class="row"><div><b>12 <i class="mo"></i></b><small>Telegram Premium</small></div><div class="r">447 000</div></div>
   </div>
 
-  <a class="buy" href="https://t.me/rakhimo_vv">Telegram'da buyurtma berish</a>
+  <a class="buy" href="https://t.me/rakhimo_vv" data-i="buy">Telegram'da buyurtma berish</a>
 
   <div class="card glass">
-    <h3>Qanday buyurtma beriladi</h3>
+    <h3 data-i="how_h">Qanday buyurtma beriladi</h3>
     <ol>
-      <li>Telegram'da <b>@rakhimo_vv</b> ga yozing va xizmat bilan paketni ayting.</li>
-      <li>Kerakli ma'lumotni (masalan, o'yin ID) yuboring.</li>
-      <li>To'lov qilinadi va xizmat 3 soat ichida yetkaziladi.</li>
+      <li data-i="how1">Telegram'da <b>@rakhimo_vv</b> ga yozing va xizmat bilan paketni ayting.</li>
+      <li data-i="how2">Kerakli ma'lumotni (masalan, o'yin ID) yuboring.</li>
+      <li data-i="how3">To'lov qilinadi va xizmat 3 soat ichida yetkaziladi.</li>
     </ol>
   </div>
 
-  <h2>Savol-javob</h2>
+  <h2 data-i="faq_h">Savol-javob</h2>
 
   <details class="faq glass">
-    <summary>Yetkazish qancha vaqt oladi?</summary>
-    <div class="ans">To'lov tasdiqlangandan keyin xizmat 3 soat ichida yetkaziladi. Ish vaqtidan tashqari kelgan buyurtmalar ish vaqti boshlanganda ko'rib chiqiladi.</div>
+    <summary data-i="q1">Yetkazish qancha vaqt oladi?</summary>
+    <div class="ans" data-i="a1">To'lov tasdiqlangandan keyin xizmat 3 soat ichida yetkaziladi. Ish vaqtidan tashqari kelgan buyurtmalar ish vaqti boshlanganda ko'rib chiqiladi.</div>
   </details>
 
   <details class="faq glass">
-    <summary>Qachon javob berasiz?</summary>
-    <div class="ans">Ish vaqti: dushanbadan shanbagacha, ertalab 10:00 dan kechasi 01:00 gacha. Yakshanba dam olish kuni. Ish vaqtidan tashqari yozilgan xabarlarga ish vaqti boshlanganda javob beriladi.</div>
+    <summary data-i="q2">Qachon javob berasiz?</summary>
+    <div class="ans" data-i="a2">Ish vaqti: dushanbadan shanbagacha, ertalab 10:00 dan kechasi 01:00 gacha. Yakshanba dam olish kuni. Ish vaqtidan tashqari yozilgan xabarlarga ish vaqti boshlanganda javob beriladi.</div>
   </details>
 
   <details class="faq glass">
-    <summary>To'lov qanday amalga oshiriladi?</summary>
-    <div class="ans">To'lov usuli va rekvizitlar buyurtma paytida Telegram'da yuboriladi. Rekvizitlarni faqat <b>@rakhimo_vv</b> hisobidan oling, boshqa hisobdan kelgan so'rovga pul o'tkazmang.</div>
+    <summary data-i="q3">To'lov qanday amalga oshiriladi?</summary>
+    <div class="ans" data-i="a3">To'lov usuli va rekvizitlar buyurtma paytida Telegram'da yuboriladi. Rekvizitlarni faqat <b>@rakhimo_vv</b> hisobidan oling, boshqa hisobdan kelgan so'rovga pul o'tkazmang.</div>
   </details>
 
   <details class="faq glass">
-    <summary>O'yin ID ni qayerdan topaman?</summary>
-    <div class="ans">Odatda o'yin ichida profil bo'limida ko'rsatiladi. O'yin yangilanganda joyi o'zgarishi mumkin. ID ni qo'lda yozmasdan, nusxalab yuboring, shunda xato kamayadi.</div>
+    <summary data-i="q4">O'yin ID ni qayerdan topaman?</summary>
+    <div class="ans" data-i="a4">Odatda o'yin ichida profil bo'limida ko'rsatiladi. O'yin yangilanganda joyi o'zgarishi mumkin. ID ni qo'lda yozmasdan, nusxalab yuboring, shunda xato kamayadi.</div>
   </details>
 
   <details class="faq glass">
-    <summary>Xato ID yuborib qo'ysam nima bo'ladi?</summary>
-    <div class="ans">To'lovdan oldin ID ni ikki marta tekshiring. Xato holatida nima qilinishi buyurtma paytida kelishiladi.</div>
+    <summary data-i="q5">Xato ID yuborib qo'ysam nima bo'ladi?</summary>
+    <div class="ans" data-i="a5">To'lovdan oldin ID ni ikki marta tekshiring. Xato holatida nima qilinishi buyurtma paytida kelishiladi.</div>
   </details>
 
   <details class="faq glass">
-    <summary>Parol yoki kod so'raysizmi?</summary>
-    <div class="ans">Yo'q. Parol, SMS kod va tasdiqlash kodini hech kimga, shu jumladan bizga ham yubormang. Bunday so'rov kelsa, bu firibgarlik belgisi.</div>
+    <summary data-i="q6">Parol yoki kod so'raysizmi?</summary>
+    <div class="ans" data-i="a6">Yo'q. Parol, SMS kod va tasdiqlash kodini hech kimga, shu jumladan bizga ham yubormang. Bunday so'rov kelsa, bu firibgarlik belgisi.</div>
   </details>
 
-  <h2>Qoidalar</h2>
+  <h2 data-i="rules_h">Qoidalar</h2>
   <div class="card glass" style="margin-top:0">
     <ul>
-      <li>Narxlar o'zgarishi mumkin, buyurtma oldidan aniqlang.</li>
-      <li>Buyurtma ma'lumotlarini (ID, paket) to'lovdan oldin tekshiring.</li>
-      <li>Yetkazish: to'lov tasdiqlangandan keyin 3 soat ichida.</li>
-      <li>Ish vaqti: dushanba-shanba, 10:00 dan 01:00 gacha. Yakshanba dam olish kuni.</li>
-      <li>Aloqa faqat shu hisob orqali: <b>@rakhimo_vv</b>.</li>
-      <li>Parol va tasdiqlash kodi so'ralmaydi.</li>
+      <li data-i="r1">Narxlar o'zgarishi mumkin, buyurtma oldidan aniqlang.</li>
+      <li data-i="r2">Buyurtma ma'lumotlarini (ID, paket) to'lovdan oldin tekshiring.</li>
+      <li data-i="r3">Yetkazish: to'lov tasdiqlangandan keyin 3 soat ichida.</li>
+      <li data-i="r4">Ish vaqti: dushanba-shanba, 10:00 dan 01:00 gacha. Yakshanba dam olish kuni.</li>
+      <li data-i="r5">Aloqa faqat shu hisob orqali: <b>@rakhimo_vv</b>.</li>
+      <li data-i="r6">Parol va tasdiqlash kodi so'ralmaydi.</li>
     </ul>
   </div>
 
   <div class="card glass" style="margin-top:26px">
-    <h3>Shisha effekti</h3>
-    <div class="sl"><span>Kuchsiz</span><input type="range" id="g" min="0" max="100" value="50"><span>Kuchli</span></div>
+    <h3 data-i="glass_h">Shisha effekti</h3>
+    <div class="sl"><span data-i="weak">Kuchsiz</span><input type="range" id="g" min="0" max="100" value="50"><span data-i="strong">Kuchli</span></div>
   </div>
 
   <footer>
-    <p>PUBG, Free Fire, Standoff 2, FC va Telegram o'z egalarining savdo belgilari. Bu sayt ular bilan bog'liq emas.</p>
+    <p data-i="foot">PUBG, Free Fire, Standoff 2, FC va Telegram o'z egalarining savdo belgilari. Bu sayt ular bilan bog'liq emas.</p>
     <p>&copy; 2026 Mix Service</p>
   </footer>
 </div>
 
 <script>
 (function(){
+  /* Tablar */
   var btns=document.querySelectorAll('#seg button');
   for(var i=0;i<btns.length;i++){
     btns[i].onclick=function(){
@@ -211,6 +235,7 @@ footer p{margin:6px 0}
       document.getElementById(this.getAttribute('data-t')).className='list glass on';
     };
   }
+  /* Shisha effekti */
   var s=document.getElementById('g');
   function set(){
     var v=s.value/100;
@@ -218,6 +243,60 @@ footer p{margin:6px 0}
     document.documentElement.style.setProperty('--glass',(0.06+v*0.22).toFixed(2));
   }
   s.oninput=set; set();
+
+  /* Tillar: o'zbekcha matn HTML ichida turadi, rus va ingliz tarjimalari shu yerda */
+  var D={
+    top:{ru:"Цены · Заказ через Telegram",en:"Prices · Order via Telegram"},
+    buy:{ru:"Заказать в Telegram",en:"Order on Telegram"},
+    how_h:{ru:"Как сделать заказ",en:"How to order"},
+    how1:{ru:"Напишите в Telegram <b>@rakhimo_vv</b> и укажите услугу и пакет.",en:"Message <b>@rakhimo_vv</b> on Telegram and name the service and package."},
+    how2:{ru:"Отправьте нужные данные (например, игровой ID).",en:"Send the required details (for example, your game ID)."},
+    how3:{ru:"Оплатите заказ — услуга будет доставлена в течение 3 часов.",en:"Pay for the order and the service is delivered within 3 hours."},
+    faq_h:{ru:"Вопросы и ответы",en:"FAQ"},
+    q1:{ru:"Сколько занимает доставка?",en:"How long does delivery take?"},
+    a1:{ru:"После подтверждения оплаты услуга доставляется в течение 3 часов. Заказы, поступившие вне рабочего времени, рассматриваются с началом рабочего времени.",en:"After payment is confirmed, the service is delivered within 3 hours. Orders received outside working hours are processed when working hours begin."},
+    q2:{ru:"Когда вы отвечаете?",en:"When do you reply?"},
+    a2:{ru:"Рабочее время: с понедельника по субботу, с 10:00 до 01:00. Воскресенье — выходной. На сообщения вне рабочего времени отвечаем с началом рабочего времени.",en:"Working hours: Monday to Saturday, 10:00 to 01:00. Sunday is a day off. Messages sent outside working hours are answered when working hours begin."},
+    q3:{ru:"Как происходит оплата?",en:"How does payment work?"},
+    a3:{ru:"Способ оплаты и реквизиты отправляются в Telegram при оформлении заказа. Берите реквизиты только с аккаунта <b>@rakhimo_vv</b> и не переводите деньги по запросам с других аккаунтов.",en:"The payment method and details are sent on Telegram when you place the order. Take payment details only from the <b>@rakhimo_vv</b> account and do not transfer money on request from any other account."},
+    q4:{ru:"Где найти игровой ID?",en:"Where do I find my game ID?"},
+    a4:{ru:"Обычно он показан в профиле внутри игры. После обновления игры расположение может измениться. Копируйте ID, а не вводите вручную — так меньше ошибок.",en:"It is usually shown in the profile section inside the game. The location may change when the game updates. Copy the ID instead of typing it by hand to reduce mistakes."},
+    q5:{ru:"Что если я отправлю неверный ID?",en:"What if I send the wrong ID?"},
+    a5:{ru:"Дважды проверьте ID перед оплатой. Что делать в случае ошибки, оговаривается при оформлении заказа.",en:"Check the ID twice before paying. What happens in case of a mistake is agreed when the order is placed."},
+    q6:{ru:"Вы просите пароль или код?",en:"Do you ask for a password or code?"},
+    a6:{ru:"Нет. Не отправляйте никому пароль, SMS-код и код подтверждения, включая нас. Такой запрос — признак мошенничества.",en:"No. Never send your password, SMS code or verification code to anyone, including us. Such a request is a sign of fraud."},
+    rules_h:{ru:"Правила",en:"Rules"},
+    r1:{ru:"Цены могут меняться, уточняйте перед заказом.",en:"Prices may change, please confirm before ordering."},
+    r2:{ru:"Проверьте данные заказа (ID, пакет) перед оплатой.",en:"Check your order details (ID, package) before paying."},
+    r3:{ru:"Доставка: в течение 3 часов после подтверждения оплаты.",en:"Delivery: within 3 hours after payment is confirmed."},
+    r4:{ru:"Рабочее время: пн–сб, с 10:00 до 01:00. Воскресенье — выходной.",en:"Working hours: Mon–Sat, 10:00 to 01:00. Sunday is a day off."},
+    r5:{ru:"Связь только через этот аккаунт: <b>@rakhimo_vv</b>.",en:"Contact only through this account: <b>@rakhimo_vv</b>."},
+    r6:{ru:"Пароль и код подтверждения не запрашиваются.",en:"We never ask for a password or verification code."},
+    glass_h:{ru:"Эффект стекла",en:"Glass effect"},
+    weak:{ru:"Слабый",en:"Weak"},
+    strong:{ru:"Сильный",en:"Strong"},
+    foot:{ru:"PUBG, Free Fire, Standoff 2, FC и Telegram — товарные знаки их владельцев. Сайт не связан с ними.",en:"PUBG, Free Fire, Standoff 2, FC and Telegram are trademarks of their respective owners. This site is not affiliated with them."}
+  };
+  var TT={uz:"Mix Service - narxlar",ru:"Mix Service - цены",en:"Mix Service - prices"};
+  var els=document.querySelectorAll('[data-i]');
+  for(var a=0;a<els.length;a++){els[a].setAttribute('data-uz',els[a].innerHTML);}
+  var lb=document.querySelectorAll('#lang button');
+  function setLang(l){
+    for(var b=0;b<els.length;b++){
+      var k=els[b].getAttribute('data-i');
+      els[b].innerHTML=(l==='uz')?els[b].getAttribute('data-uz'):D[k][l];
+    }
+    document.documentElement.setAttribute('lang',l);
+    document.title=TT[l];
+    for(var c=0;c<lb.length;c++){lb[c].className=(lb[c].getAttribute('data-l')===l)?'on':'';}
+    try{localStorage.setItem('lang',l);}catch(e){}
+  }
+  for(var d=0;d<lb.length;d++){
+    lb[d].onclick=function(){setLang(this.getAttribute('data-l'));};
+  }
+  var saved='uz';
+  try{var x=localStorage.getItem('lang');if(x==='ru'||x==='en'||x==='uz'){saved=x;}}catch(e){}
+  if(saved!=='uz'){setLang(saved);}
 })();
 </script>
 </body>
