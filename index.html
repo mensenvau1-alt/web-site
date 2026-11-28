@@ -1,32 +1,128 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>UC, Almaz va Premium</title>
-  <style>
-    body { font-family: Arial, sans-serif; margin: 0; background: #f5f5f5; color: #222; }
-    header { background: #2b4c7e; color: white; padding: 40px 20px; text-align: center; }
-    .xizmatlar { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; padding: 30px 20px; }
-    .karta { background: white; border-radius: 8px; padding: 20px; width: 260px; }
-    .aloqa { text-align: center; padding: 20px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<title>PUBG UC, Free Fire almaz, Telegram Premium narxlari</title>
+<style>
+:root{--blur:24px;--glass:.14;--line:rgba(255,255,255,.24);--muted:rgba(255,255,255,.68);--blue:#0a84ff}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{min-height:100vh;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Arial,sans-serif;color:#fff;line-height:1.45;
+background-color:#0b1020;
+background-image:radial-gradient(600px 500px at 10% 5%,#5e3bff 0%,transparent 60%),radial-gradient(550px 500px at 95% 20%,#00b3ff 0%,transparent 60%),radial-gradient(600px 600px at 30% 100%,#ff3d81 0%,transparent 60%),radial-gradient(500px 500px at 100% 100%,#ff9f0a 0%,transparent 60%);
+background-attachment:fixed}
+a{color:inherit;text-decoration:none}
+.app{max-width:640px;margin:0 auto;padding:28px 16px 48px}
+.glass{background:rgba(255,255,255,var(--glass));-webkit-backdrop-filter:blur(var(--blur)) saturate(170%);backdrop-filter:blur(var(--blur)) saturate(170%);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 30px rgba(0,0,0,.25)}
+.top{padding:18px 4px 6px}
+.top small{color:var(--muted);font-size:14px}
+h1{font-size:38px;line-height:1.1;letter-spacing:-.5px;margin:4px 0 18px}
+.seg{display:flex;padding:4px;border-radius:14px;margin-bottom:18px}
+.seg button{flex:1;border:0;background:transparent;color:#fff;font:600 14px inherit;font-family:inherit;padding:10px 4px;border-radius:11px;cursor:pointer;transition:background .2s}
+.seg button.on{background:rgba(255,255,255,.28);box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.list{display:none;border-radius:22px;overflow:hidden}
+.list.on{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid rgba(255,255,255,.16)}
+.row:last-child{border-bottom:0}
+.row b{display:block;font-size:17px}
+.row small{color:var(--muted);font-size:13px}
+.r{font-weight:600;font-size:17px;white-space:nowrap;margin-left:12px}
+.buy{display:block;text-align:center;margin-top:16px;padding:16px;border-radius:16px;background:var(--blue);font-weight:600;font-size:17px;box-shadow:0 8px 24px rgba(10,132,255,.45);transition:transform .15s}
+.buy:active{transform:scale(.98)}
+.card{border-radius:22px;padding:18px;margin-top:22px}
+.card h3{font-size:15px;margin-bottom:6px}
+.card p{color:var(--muted);font-size:14px}
+.steps{padding-left:18px;color:var(--muted);font-size:14px}
+.steps li{margin:4px 0}
+.sl{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:13px;color:var(--muted)}
+.sl input{flex:1}
+footer{margin-top:26px;text-align:center;color:var(--muted);font-size:12px}
+footer p{margin:6px 0}
+</style>
 </head>
 <body>
-  <header>
-    <h1>Salom!</h1>
-    <p>PUBG UC, Free Fire almaz va Telegram Premium</p>
-  </header>
+<div class="app">
 
-  <h2 style="text-align:center">Xizmatlar</h2>
-  <div class="xizmatlar">
-    <div class="karta"><h3>PUBG UC</h3><p>Narxi: so'rang.</p></div>
-    <div class="karta"><h3>Free Fire almaz</h3><p>Narxi: so'rang.</p></div>
-    <div class="karta"><h3>Telegram Premium</h3><p>Narxi: so'rang.</p></div>
+  <div class="top">
+    <small>Buyurtma Telegram orqali</small>
+    <h1>Narxlar</h1>
   </div>
 
-  <p class="aloqa">
-    Buyurtma uchun Telegram: <a href="https://t.me/rakhimo_vv">@rakhimo_vv</a>
-  </p>
+  <div class="seg glass" id="seg">
+    <button class="on" data-t="uc">PUBG UC</button>
+    <button data-t="ff">Free Fire</button>
+    <button data-t="tp">Premium</button>
+  </div>
+
+  <div class="list glass on" id="uc">
+    <div class="row"><div><b>60 UC</b><small>PUBG Mobile</small></div><div class="r">12 000 so'm</div></div>
+    <div class="row"><div><b>325 UC</b><small>PUBG Mobile</small></div><div class="r">60 000 so'm</div></div>
+    <div class="row"><div><b>660 UC</b><small>PUBG Mobile</small></div><div class="r">120 000 so'm</div></div>
+    <div class="row"><div><b>985 UC</b><small>PUBG Mobile</small></div><div class="r">183 000 so'm</div></div>
+    <div class="row"><div><b>1320 UC</b><small>PUBG Mobile</small></div><div class="r">243 000 so'm</div></div>
+    <div class="row"><div><b>1800 UC</b><small>PUBG Mobile</small></div><div class="r">309 000 so'm</div></div>
+    <div class="row"><div><b>2460 UC</b><small>PUBG Mobile</small></div><div class="r">426 000 so'm</div></div>
+    <div class="row"><div><b>3850 UC</b><small>PUBG Mobile</small></div><div class="r">597 000 so'm</div></div>
+    <div class="row"><div><b>8100 UC</b><small>PUBG Mobile</small></div><div class="r">1 168 000 so'm</div></div>
+  </div>
+
+  <div class="list glass" id="ff">
+    <div class="row"><div><b>110 almaz</b><small>Free Fire</small></div><div class="r">10 400 so'm</div></div>
+    <div class="row"><div><b>341 almaz</b><small>Free Fire</small></div><div class="r">31 700 so'm</div></div>
+    <div class="row"><div><b>572 almaz</b><small>Free Fire</small></div><div class="r">51 500 so'm</div></div>
+    <div class="row"><div><b>1166 almaz</b><small>Free Fire</small></div><div class="r">103 300 so'm</div></div>
+    <div class="row"><div><b>2398 almaz</b><small>Free Fire</small></div><div class="r">206 600 so'm</div></div>
+    <div class="row"><div><b>6160 almaz</b><small>Free Fire</small></div><div class="r">523 200 so'm</div></div>
+  </div>
+
+  <div class="list glass" id="tp">
+    <div class="row"><div><b>3 oy</b><small>Telegram Premium</small></div><div class="r">187 000 so'm</div></div>
+    <div class="row"><div><b>6 oy</b><small>Telegram Premium</small></div><div class="r">247 000 so'm</div></div>
+    <div class="row"><div><b>12 oy</b><small>Telegram Premium</small></div><div class="r">447 000 so'm</div></div>
+  </div>
+
+  <a class="buy" href="https://t.me/rakhimo_vv">Telegram'da buyurtma berish</a>
+
+  <div class="card glass">
+    <h3>Qanday buyurtma beriladi</h3>
+    <ol class="steps">
+      <li>Telegram'da yozing va xizmatni tanlang.</li>
+      <li>Kerakli ma'lumotni (masalan, o'yin ID) yuboring.</li>
+      <li>To'lovdan keyin xizmat yetkaziladi.</li>
+    </ol>
+    <p style="margin-top:10px">Narxlar o'zgarishi mumkin, buyurtma oldidan aniqlang. Parol va tasdiqlash kodini hech qachon yubormang.</p>
+  </div>
+
+  <div class="card glass">
+    <h3>Shisha effekti</h3>
+    <div class="sl"><span>Kuchsiz</span><input type="range" id="g" min="0" max="100" value="50"><span>Kuchli</span></div>
+  </div>
+
+  <footer>
+    <p>PUBG, Free Fire va Telegram o'z egalarining savdo belgilari. Bu sayt ular bilan bog'liq emas.</p>
+    <p>&copy; 2026</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var btns=document.querySelectorAll('#seg button');
+  for(var i=0;i<btns.length;i++){
+    btns[i].onclick=function(){
+      for(var j=0;j<btns.length;j++){btns[j].className='';document.getElementById(btns[j].getAttribute('data-t')).className='list glass';}
+      this.className='on';
+      document.getElementById(this.getAttribute('data-t')).className='list glass on';
+    };
+  }
+  var s=document.getElementById('g');
+  function set(){
+    var v=s.value/100;
+    document.documentElement.style.setProperty('--blur',(6+v*34)+'px');
+    document.documentElement.style.setProperty('--glass',(0.06+v*0.22).toFixed(2));
+  }
+  s.oninput=set; set();
+})();
+</script>
 </body>
 </html>
