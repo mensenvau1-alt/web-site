@@ -1,5 +1,5 @@
 (function(){
-var TG="https://t.me/rakhimo_vv",L="uz",P=(location.search.match(/[?&]s=([a-z]+)/)||[])[1]||"",X=-1;
+var TG="https://t.me/abdulvadud_1",L="uz",P=(location.search.match(/[?&]s=([a-z]+)/)||[])[1]||"",X=-1;
 function $(i){return document.getElementById(i)}
 var I="_2026-11-29_10-25-06.jpg";
 var S=[
@@ -25,7 +25,7 @@ ph:["Цены","Prices"],pn:["Цены могут меняться, уточня
 bk:["Назад","Back"],ot:["Другие услуги","Other services"],
 buy:["Заказать в Telegram","Order on Telegram"],
 how_h:["Как сделать заказ","How to order"],
-how1:["Напишите в Telegram <b>@rakhimo_vv</b> и укажите услугу и пакет.","Message <b>@rakhimo_vv</b> on Telegram and name the service and package."],
+how1:["Напишите в Telegram <b>@abdulvadud_1</b> и укажите услугу и пакет.","Message <b>@abdulvadud_1</b> on Telegram and name the service and package."],
 how2:["Отправьте нужные данные (например, игровой ID).","Send the required details (for example, your game ID)."],
 how3:["Оплатите заказ — услуга будет доставлена в течение 3 часов.","Pay for the order and the service is delivered within 3 hours."],
 f_h:["Почему Mix Service","Why Mix Service"],
@@ -39,7 +39,7 @@ a1:["После подтверждения оплаты услуга доста�
 q2:["Когда вы отвечаете?","When do you reply?"],
 a2:["Рабочее время: с понедельника по субботу, с 10:00 до 01:00. Воскресенье — выходной. На сообщения вне рабочего времени отвечаем с началом рабочего времени.","Working hours: Monday to Saturday, 10:00 to 01:00. Sunday is a day off. Messages sent outside working hours are answered when working hours begin."],
 q3:["Как происходит оплата?","How does payment work?"],
-a3:["Способ оплаты и реквизиты отправляются в Telegram при оформлении заказа. Берите реквизиты только с аккаунта <b>@rakhimo_vv</b> и не переводите деньги по запросам с других аккаунтов.","The payment method and details are sent on Telegram when you place the order. Take payment details only from the <b>@rakhimo_vv</b> account and do not transfer money on request from any other account."],
+a3:["Способ оплаты и реквизиты отправляются в Telegram при оформлении заказа. Берите реквизиты только с аккаунта <b>@abdulvadud_1</b> и не переводите деньги по запросам с других аккаунтов.","The payment method and details are sent on Telegram when you place the order. Take payment details only from the <b>@abdulvadud_1</b> account and do not transfer money on request from any other account."],
 q4:["Где найти игровой ID?","Where do I find my game ID?"],
 a4:["Обычно он показан в профиле внутри игры. После обновления игры расположение может измениться. Копируйте ID, а не вводите вручную — так меньше ошибок.","It is usually shown in the profile section inside the game. The location may change when the game updates. Copy the ID instead of typing it by hand to reduce mistakes."],
 q5:["Что если я отправлю неверный ID?","What if I send the wrong ID?"],
@@ -57,7 +57,7 @@ document.body.insertAdjacentHTML("afterbegin",'<svg width="0" height="0" style="
 
 var H=X>=0?"index.html":"",HM=X>=0?"index.html":"#top";
 $("nav").innerHTML='<div class="w nv"><a class="lg" href="'+HM+'"><b>MIX</b> SERVICE</a><div class="lk"><a href="'+HM+'" data-i="n1">Bosh sahifa</a><a href="'+H+'#oyinlar" data-i="n2">O\'yinlar</a><a href="'+H+'#premium" data-i="n3">Premium xizmatlar</a><a href="#aloqa" data-i="n4">Aloqa</a></div><div class="ln gl" id="lang"><button class="on" data-l="uz">UZ</button><button data-l="ru">RU</button><button data-l="en">EN</button></div><a class="btn sm" href="'+TG+'">Telegram</a></div>';
-$("ft").innerHTML='<footer id="aloqa"><div class="w"><div class="ft"><div><div class="lg"><b>MIX</b> SERVICE</div><p class="mu" data-i="hrs">Du-Sha, 10:00-01:00. Yakshanba dam olish kuni.</p></div><div><b data-i="ct">Aloqa</b><p><a href="'+TG+'">Telegram: @rakhimo_vv</a></p></div><div class="sd"><span data-i="gh">Shisha effekti</span><input type="range" id="g" min="0" max="100" value="50" aria-label="Glass"></div></div><p class="mu" data-i="foot">PUBG, Free Fire, Standoff 2, FC va Telegram o\'z egalarining savdo belgilari. Bu sayt ular bilan bog\'liq emas.</p><p class="mu">&copy; 2026 Mix Service</p></div></footer>';
+$("ft").innerHTML='<footer id="aloqa"><div class="w"><div class="ft"><div><div class="lg"><b>MIX</b> SERVICE</div><p class="mu" data-i="hrs">Du-Sha, 10:00-01:00. Yakshanba dam olish kuni.</p></div><div><b data-i="ct">Aloqa</b><p><a href="'+TG+'">Telegram: @abdulvadud_1</a></p></div><div class="sd"><span data-i="gh">Shisha effekti</span><input type="range" id="g" min="0" max="100" value="50" aria-label="Glass"></div></div><p class="mu" data-i="foot">PUBG, Free Fire, Standoff 2, FC va Telegram o\'z egalarining savdo belgilari. Bu sayt ular bilan bog\'liq emas.</p><p class="mu">&copy; 2026 Mix Service</p></div></footer>';
 
 function f(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g," ")}
 function un(c,n){
