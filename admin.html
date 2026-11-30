@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin - Mix Service</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.ad{max-width:560px;margin:0 auto;padding:30px 18px}
+.ad h1{font-size:30px;letter-spacing:0;font-style:normal;text-shadow:0 0 16px var(--p);margin:14px 0 6px}
+.ad input{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(168,85,247,.4);background:rgba(255,255,255,.06);color:#fff;font:15px inherit;margin:10px 0}
+.sw{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid rgba(168,85,247,.2)}
+.sw:last-child{border:0}
+.t2{width:50px;height:28px;border-radius:999px;background:#3b3550;border:0;position:relative;cursor:pointer;flex:none;transition:.2s}
+.t2:after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s}
+.t2.on{background:#22c55e}
+.t2.on:after{left:25px}
+.s2{font-size:13px;color:var(--m)}
+#msg{margin:14px 0;font-size:14px}
+</style>
+</head>
+<body>
+<div class="ad">
+  <a class="bk" href="index.html">Saytga qaytish</a>
+  <h1>Admin panel</h1>
+  <p class="sub">Xizmatlarni yoqish yoki tamirga qo'yish.</p>
+  <div id="lg" class="gl" style="padding:18px;border-radius:18px">
+    <b>Kirish</b>
+    <p class="s2">GitHub kalitini (token) kiriting. U faqat shu brauzer oynasida eslab qolinadi.</p>
+    <input type="password" id="tk" placeholder="github_pat_..." autocomplete="off">
+    <button class="btn" id="go">Kirish</button>
+  </div>
+  <div id="pn" style="display:none">
+    <div class="list gl" id="sl"></div>
+    <div style="margin-top:16px"><button class="btn" id="sv">Saqlash</button> <button class="btn o" id="ex">Chiqish</button></div>
+  </div>
+  <p id="msg"></p>
+</div>
+<script>
+(function(){
+var R="mensenvau1-alt/web-site",API="https://api.github.com/repos/"+R+"/contents/holat.json",TK="",SHA="",OFF={};
+var N=[["uc","PUBG UC"],["ff","Free Fire Diamonds"],["so","Standoff 2 Gold"],["fc","FC Points"],["tp","Telegram Premium"],["st","Telegram Stars"]];
+function $(i){return document.getElementById(i)}
+function H(){return{Authorization:"Bearer "+TK,Accept:"application/vnd.github+json","Content-Type":"application/json"}}
+function msg(t,ok){var m=$("msg");m.textContent=t;m.style.color=ok?"#86efac":"#fca5a5"}
+function draw(){var h="";for(var i=0;i<N.length;i++){var k=N[i][0];h+='<div class="sw"><div><b>'+N[i][1]+'</b><div class="s2">'+(OFF[k]?"Tamirlanmoqda":"Ochiq")+'</div></div><button class="t2'+(OFF[k]?"":" on")+'" data-k="'+k+'" aria-label="'+N[i][1]+'"></button></div>'}$("sl").innerHTML=h}
+$("sl").onclick=function(e){var k=e.target.getAttribute&&e.target.getAttribute("data-k");if(k){if(OFF[k])delete OFF[k];else OFF[k]=1;draw()}};
+function load(){msg("Yuklanmoqda...",true);
+ fetch(API+"?ref=main&t="+Date.now(),{headers:H()}).then(function(r){
+  if(r.status==404){SHA="";OFF={};return null}
+  if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){
+  if(j){SHA=j.sha;try{var o=JSON.parse(atob(j.content.replace(/\s/g,""))).off||[];OFF={};for(var i=0;i<o.length;i++)OFF[o[i]]=1}catch(e){OFF={}}}
+  $("lg").style.display="none";$("pn").style.display="block";draw();msg("",true)
+ }).catch(function(e){msg("Kirib bo'lmadi: kalit noto'g'ri, muddati o'tgan yoki ruxsati yetarli emas ("+e.message+").",false)})}
+$("go").onclick=function(){TK=$("tk").value.trim();if(!TK){msg("Kalitni kiriting.",false);return}try{sessionStorage.setItem("tk",TK)}catch(e){}$("tk").value="";load()};
+$("ex").onclick=function(){TK="";try{sessionStorage.removeItem("tk")}catch(e){}location.reload()};
+$("sv").onclick=function(){var off=[];for(var i=0;i<N.length;i++)if(OFF[N[i][0]])off.push(N[i][0]);
+ var b={message:"Admin: xizmatlar holati",content:btoa(JSON.stringify({off:off})),branch:"main"};if(SHA)b.sha=SHA;
+ msg("Saqlanmoqda...",true);
+ fetch(API,{method:"PUT",headers:H(),body:JSON.stringify(b)}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){SHA=j.content.sha;msg("Saqlandi. Saytda 1-2 daqiqadan keyin ko'rinadi.",true)}).catch(function(e){msg("Saqlanmadi ("+e.message+"). Sahifani yangilab, qayta kiring.",false)})};
+try{var s=sessionStorage.getItem("tk");if(s){TK=s;load()}}catch(e){}
+})();
+</script>
+</body>
+</html>
