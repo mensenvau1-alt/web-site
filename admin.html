@@ -7,16 +7,19 @@
 <title>Admin - Mix Service</title>
 <link rel="stylesheet" href="style.css">
 <style>
-.ad{max-width:560px;margin:0 auto;padding:30px 18px}
+.ad{max-width:620px;margin:0 auto;padding:30px 18px}
 .ad h1{font-size:30px;letter-spacing:0;font-style:normal;text-shadow:0 0 16px var(--p);margin:14px 0 6px}
-.ad input{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(168,85,247,.4);background:rgba(255,255,255,.06);color:#fff;font:15px inherit;margin:10px 0}
-.sw{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid rgba(168,85,247,.2)}
+.ad h2{font-size:20px;margin:26px 0 10px}
+.ad input{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(168,85,247,.4);background:rgba(255,255,255,.06);color:#fff;font:15px inherit;margin:6px 0}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-bottom:1px solid rgba(168,85,247,.2);flex-wrap:wrap}
 .sw:last-child{border:0}
 .t2{width:50px;height:28px;border-radius:999px;background:#3b3550;border:0;position:relative;cursor:pointer;flex:none;transition:.2s}
 .t2:after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s}
 .t2.on{background:#22c55e}
 .t2.on:after{left:25px}
 .s2{font-size:13px;color:var(--m)}
+.fm{display:grid;grid-template-columns:1fr 80px 100px 150px;gap:8px;align-items:end}
+@media(max-width:620px){.fm{grid-template-columns:1fr 1fr}}
 #msg{margin:14px 0;font-size:14px}
 </style>
 </head>
@@ -24,7 +27,7 @@
 <div class="ad">
   <a class="bk" href="index.html">Saytga qaytish</a>
   <h1>Admin panel</h1>
-  <p class="sub">Xizmatlarni yoqish yoki tamirga qo'yish.</p>
+  <p class="sub">Xizmatlar va promo kodlarni boshqarish.</p>
   <div id="lg" class="gl" style="padding:18px;border-radius:18px">
     <b>Kirish</b>
     <p class="s2">GitHub kalitini (token) kiriting. U faqat shu brauzer oynasida eslab qolinadi.</p>
@@ -32,31 +35,66 @@
     <button class="btn" id="go">Kirish</button>
   </div>
   <div id="pn" style="display:none">
+    <h2>Xizmatlar</h2>
     <div class="list gl" id="sl"></div>
-    <div style="margin-top:16px"><button class="btn" id="sv">Saqlash</button> <button class="btn o" id="ex">Chiqish</button></div>
+    <h2>Promo kodlar</h2>
+    <div class="list gl" id="pl"></div>
+    <div class="gl" style="padding:16px;border-radius:18px;margin-top:12px">
+      <b>Yangi promo kod</b>
+      <div class="fm">
+        <div><span class="s2">Kod (5-20 belgi: A-Z, 0-9, - _)</span><input id="pcode" maxlength="20" autocomplete="off"></div>
+        <div><span class="s2">Chegirma %</span><input id="ppc" type="number" min="1" max="90" value="10"></div>
+        <div><span class="s2">Odam soni</span><input id="pn2" type="number" min="1" placeholder="cheksiz"></div>
+        <div><span class="s2">Muddati</span><input id="pexp" type="date"></div>
+      </div>
+      <button class="btn sm" id="padd" style="margin-top:8px">Qo'shish</button>
+    </div>
+    <div style="margin-top:18px"><button class="btn" id="sv">Saqlash</button> <button class="btn o" id="ex">Chiqish</button></div>
   </div>
   <p id="msg"></p>
 </div>
 <script>
 (function(){
-var R="mensenvau1-alt/web-site",API="https://api.github.com/repos/"+R+"/contents/holat.json",TK="",SHA="",OFF={};
+var R="mensenvau1-alt/web-site",API="https://api.github.com/repos/"+R+"/contents/holat.json",TK="",SHA="",OFF={},PR=[];
 var N=[["uc","PUBG UC"],["ff","Free Fire Diamonds"],["so","Standoff 2 Gold"],["fc","FC Points"],["tp","Telegram Premium"],["st","Telegram Stars"]];
 function $(i){return document.getElementById(i)}
 function H(){return{Authorization:"Bearer "+TK,Accept:"application/vnd.github+json","Content-Type":"application/json"}}
 function msg(t,ok){var m=$("msg");m.textContent=t;m.style.color=ok?"#86efac":"#fca5a5"}
-function draw(){var h="";for(var i=0;i<N.length;i++){var k=N[i][0];h+='<div class="sw"><div><b>'+N[i][1]+'</b><div class="s2">'+(OFF[k]?"Tamirlanmoqda":"Ochiq")+'</div></div><button class="t2'+(OFF[k]?"":" on")+'" data-k="'+k+'" aria-label="'+N[i][1]+'"></button></div>'}$("sl").innerHTML=h}
-$("sl").onclick=function(e){var k=e.target.getAttribute&&e.target.getAttribute("data-k");if(k){if(OFF[k])delete OFF[k];else OFF[k]=1;draw()}};
+function hx(c){return crypto.subtle.digest("SHA-256",new TextEncoder().encode("mix:"+c)).then(function(b){var a=new Uint8Array(b),s="";for(var i=0;i<a.length;i++)s+=("0"+a[i].toString(16)).slice(-2);return s})}
+function enc(s){return btoa(unescape(encodeURIComponent(s)))}
+function dec(s){return decodeURIComponent(escape(atob(s.replace(/\s/g,""))))}
+function draw(){var h="",i;
+ for(i=0;i<N.length;i++){var k=N[i][0];h+='<div class="sw"><div><b>'+N[i][1]+'</b><div class="s2">'+(OFF[k]?"Tamirlanmoqda":"Ochiq")+'</div></div><button class="t2'+(OFF[k]?"":" on")+'" data-k="'+k+'" aria-label="'+N[i][1]+'"></button></div>'}
+ $("sl").innerHTML=h;h="";
+ for(i=0;i<PR.length;i++){var q=PR[i],u=q.u||0,full=q.n&&u>=q.n;
+  h+='<div class="sw"><div><b>'+q.l+'</b><div class="s2">-'+q.p+'% · '+(q.n?u+'/'+q.n+' odam'+(full?' (limit tugagan)':''):u+' marta ishlatilgan, cheksiz')+(q.e?' · '+q.e+' gacha':' · muddatsiz')+'</div></div><div><button class="btn sm o" data-u="'+i+'">+1</button> <button class="btn sm o" data-m="'+i+'">-1</button> <button class="btn sm o" data-d="'+i+'">O\'chirish</button></div></div>'}
+ $("pl").innerHTML=h||'<div class="sw s2">Promo kod yo\'q.</div>'}
+$("sl").onclick=function(e){var k=e.target.getAttribute?e.target.getAttribute("data-k"):null;if(k){if(OFF[k])delete OFF[k];else OFF[k]=1;draw()}};
+$("pl").onclick=function(e){var t=e.target;if(!t.getAttribute)return;
+ var d=t.getAttribute("data-d"),u=t.getAttribute("data-u"),m=t.getAttribute("data-m");
+ if(d!==null){PR.splice(+d,1);draw();msg("O'chirildi. Saqlash tugmasini bosing.",true)}
+ else if(u!==null){PR[+u].u=(PR[+u].u||0)+1;draw();msg("+1 qo'shildi. Saqlash tugmasini bosing.",true)}
+ else if(m!==null){PR[+m].u=Math.max(0,(PR[+m].u||0)-1);draw();msg("-1 qilindi. Saqlash tugmasini bosing.",true)}};
+$("padd").onclick=function(){
+ var c=$("pcode").value.trim().toUpperCase(),p=parseInt($("ppc").value,10),n=parseInt($("pn2").value,10),e=$("pexp").value;
+ if(!/^[A-Z0-9_-]{5,20}$/.test(c)){msg("Kod 5-20 belgi bo'lsin, faqat A-Z, 0-9, - va _.",false);return}
+ if(!(p>=1&&p<=90)){msg("Chegirma 1 dan 90 gacha bo'lsin.",false);return}
+ hx(c).then(function(h){
+  for(var i=0;i<PR.length;i++)if(PR[i].h==h){msg("Bu kod allaqachon bor.",false);return}
+  var o={h:h,p:p,u:0,l:c.slice(0,2)+"***"+c.slice(-1)};if(n>=1)o.n=n;if(e)o.e=e;PR.push(o);
+  $("pcode").value="";$("pn2").value="";draw();
+  msg("Qo'shildi: "+c+" (-"+p+"%"+(n>=1?", "+n+" odam":"")+"). Kodni yozib qo'ying, u qayta ko'rsatilmaydi. Endi Saqlash tugmasini bosing.",true)})};
 function load(){msg("Yuklanmoqda...",true);
  fetch(API+"?ref=main&t="+Date.now(),{headers:H()}).then(function(r){
-  if(r.status==404){SHA="";OFF={};return null}
+  if(r.status==404){SHA="";OFF={};PR=[];return null}
   if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){
-  if(j){SHA=j.sha;try{var o=JSON.parse(atob(j.content.replace(/\s/g,""))).off||[];OFF={};for(var i=0;i<o.length;i++)OFF[o[i]]=1}catch(e){OFF={}}}
+  if(j){SHA=j.sha;try{var o=JSON.parse(dec(j.content));OFF={};var a=o.off||[];for(var i=0;i<a.length;i++)OFF[a[i]]=1;PR=o.promo||[]}catch(e){OFF={};PR=[]}}
   $("lg").style.display="none";$("pn").style.display="block";draw();msg("",true)
  }).catch(function(e){msg("Kirib bo'lmadi: kalit noto'g'ri, muddati o'tgan yoki ruxsati yetarli emas ("+e.message+").",false)})}
 $("go").onclick=function(){TK=$("tk").value.trim();if(!TK){msg("Kalitni kiriting.",false);return}try{sessionStorage.setItem("tk",TK)}catch(e){}$("tk").value="";load()};
 $("ex").onclick=function(){TK="";try{sessionStorage.removeItem("tk")}catch(e){}location.reload()};
 $("sv").onclick=function(){var off=[];for(var i=0;i<N.length;i++)if(OFF[N[i][0]])off.push(N[i][0]);
- var b={message:"Admin: xizmatlar holati",content:btoa(JSON.stringify({off:off})),branch:"main"};if(SHA)b.sha=SHA;
+ var b={message:"Admin: sozlamalar",content:enc(JSON.stringify({off:off,promo:PR})),branch:"main"};if(SHA)b.sha=SHA;
  msg("Saqlanmoqda...",true);
  fetch(API,{method:"PUT",headers:H(),body:JSON.stringify(b)}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){SHA=j.content.sha;msg("Saqlandi. Saytda 1-2 daqiqadan keyin ko'rinadi.",true)}).catch(function(e){msg("Saqlanmadi ("+e.message+"). Sahifani yangilab, qayta kiring.",false)})};
 try{var s=sessionStorage.getItem("tk");if(s){TK=s;load()}}catch(e){}
