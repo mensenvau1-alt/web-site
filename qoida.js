@@ -31,12 +31,12 @@ function show(svc,pkg,pr){
   else if(String(t.className).indexOf("q-ok")>-1){
    var idl=/Telegram/.test(svc)?q.tu:q.id,
    msg=(pkg?q.m.replace("{p}",pkg+" ("+pr+")"):q.m0).replace("{s}",svc).replace("{i}",idl),
-   url=TG+"?text="+encodeURIComponent(msg);
+   url=TG+"?text="+encodeURIComponent((window.PROMO?"Promo: "+window.PROMO.c+". ":"")+msg);
    close();var w=window.open(url,"_blank");if(!w)location.href=url}}}
 document.addEventListener("click",function(e){
  var t=e.target;if(!t.closest)return;
  var r=t.closest(".row");
- if(r){var h=document.querySelector(".h1s");show(h?h.textContent:"",r.querySelector("b").textContent,r.querySelector(".r").textContent);return}
+ if(r){var h=document.querySelector(".h1s"),pr=r.querySelector(".r");show(h?h.textContent:"",r.querySelector("b").textContent,pr.getAttribute("data-t")||pr.textContent);return}
  var b=t.closest(".cd a.btn:not(.o), a[data-i='buy']");
  if(b){e.preventDefault();var c=b.closest(".cd"),n=c?c.querySelector("h3"):document.querySelector(".h1s");show(n?n.textContent:"","","")}
 });
